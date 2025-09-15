@@ -1,103 +1,172 @@
+"use client";
+
+import { useState } from "react";
+import { experiences } from "@/content/experience";
+import { ExperienceItem } from "@/components/ExperienceItem";
+import { Typewriter } from "react-simple-typewriter";
+import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
 import Image from "next/image";
+import { ProjectList } from "@/components/ProjectList";
 
-export default function Home() {
+export default function HomePage() {
+  const [filter, setFilter] = useState<"industry" | "campus">("industry");
+
+  const filteredExperiences = experiences.filter((e) => e.category === filter);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      {/* --- Home Section --- */}
+      <section
+        id="home"
+        className="py-16 flex flex-col md:flex-row items-center gap-10"
+      >
+        {/* Left side: text intro */}
+        <div className="flex-1">
+          <h1 className="text-5xl font-bold mb-4">
+            Hello World, I’m{" "}
+            <span className="text-amber-500">Pranayini Singh</span> 👋
+          </h1>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+          <h2 className="text-2xl font-mono text-amber-400">
+            <Typewriter
+              words={[
+                "Full Stack Developer",
+                "Data Engineer",
+                "CS + Math Student",
+                "Tech Enthusiast",
+                "Renewable Energy Advocate",
+              ]}
+              loop={0}
+              cursor
+              cursorStyle="|"
+              typeSpeed={70}
+              deleteSpeed={50}
+              delaySpeed={1500}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          </h2>
+
+          <p className="mt-4 text-gray-300 max-w-md">
+            Computer Science student at the University of Toledo. Interested in
+            building sleek full-stack applications and scalable data pipelines.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+
+        {/* Right side: profile image + socials */}
+        <div className="flex-1 flex flex-col items-center">
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src="/me.jpg" // put your picture in /public/me.jpg
+            alt="Profile"
+            width={256}
+            height={256}
+            className="rounded-2xl shadow-lg w-64 h-64 object-cover mb-6"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+          <div className="flex gap-6 text-3xl text-gray-200">
+            <a
+              href="https://www.linkedin.com/in/pranayini-singh-aaa865234/"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-amber-400 transition"
+            >
+              <FaLinkedin />
+            </a>
+            <a
+              href="https://github.com/Pranayini-8"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-amber-400 transition"
+            >
+              <FaGithub />
+            </a>
+            <a
+              href="mailto:pranayinisingh8@gmail.com"
+              className="hover:text-amber-400 transition"
+            >
+              <FaEnvelope />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* --- Projects Section --- */}
+      <section id="projects" className="py-16 mt-12">
+        <div className="border-b border-neutral-700 pb-2 mb-8">
+          <h2 className="text-2xl font-semibold">Projects</h2>
+        </div>
+        <ProjectList />
+      </section>
+
+      {/* --- Experience Section --- */}
+      <section id="experience" className="py-16">
+        <div className="border-b border-neutral-700 pb-2 mb-8">
+          <h2 className="text-2xl font-semibold">Experience</h2>
+        </div>
+
+        {/* Toggle Buttons */}
+        <div className="flex gap-4 mb-8">
+          <button
+            onClick={() => setFilter("industry")}
+            className={`px-4 py-2 rounded-lg border transition ${
+              filter === "industry"
+                ? "bg-amber-300 text-white border-amber-300"
+                : "bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100"
+            }`}
+          >
+            Industry
+          </button>
+          <button
+            onClick={() => setFilter("campus")}
+            className={`px-4 py-2 rounded-lg border transition ${
+              filter === "campus"
+                ? "bg-amber-300 text-white border-amber-300"
+                : "bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100"
+            }`}
+          >
+            On Campus
+          </button>
+        </div>
+
+        {/* Experiences */}
+        <div className="space-y-4">
+          {filteredExperiences.map((e) => (
+            <ExperienceItem key={`${e.company}-${e.period}`} exp={e} />
+          ))}
+        </div>
+      </section>
+
+      {/* --- Contact Section --- */}
+      <section id="contact" className="py-16">
+        <div className="border-b border-neutral-700 pb-2 mb-4">
+          <h2 className="text-2xl font-semibold">Contact</h2>
+        </div>
+        <p>
+          Email:{" "}
+          <a
+            href="mailto:pranayinisingh8@gmail.com"
+            className="text-amber-400 hover:underline"
+          >
+            pranayinisingh8@gmail.com
+          </a>
+        </p>
+        <p>
+          GitHub:{" "}
+          <a
+            href="https://github.com/Pranayini-8"
+            className="text-amber-400 hover:underline"
+          >
+            @Pranayini-8
+          </a>
+        </p>
+        <p>
+          LinkedIn:{" "}
+          <a
+            href="https://www.linkedin.com/in/pranayini-singh-aaa865234/"
+            className="text-amber-400 hover:underline"
+          >
+            linkedin.com/in/pranayini-singh
+          </a>
+        </p>
+      </section>
+    </>
   );
 }
