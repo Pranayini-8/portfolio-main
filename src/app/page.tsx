@@ -45,7 +45,7 @@ export default function HomePage() {
             />
           </h2>
 
-          <p className="mt-4 text-gray-300 max-w-md">
+          <p className="mt-4 text-gray-500 max-w-md">
             Computer Science student at the University of Toledo. Interested in
             building sleek full-stack applications and scalable data pipelines.
           </p>

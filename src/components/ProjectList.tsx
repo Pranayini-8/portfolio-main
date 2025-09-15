@@ -35,7 +35,7 @@ export function ProjectList() {
         {active.metrics && (
           <div className="text-sm text-amber-400">{active.metrics}</div>
         )}
-        <p className="text-sm text-neutral-300">{active.description}</p>
+        <p className="text-sm text-neutral-500">{active.description}</p>
 
         {/* Tech badges */}
         {active.tech && (
